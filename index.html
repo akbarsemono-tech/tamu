@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Guest Portal</title>
+    <!-- Import Font Lexend -->
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --font-family: 'Lexend', sans-serif;
+        }
+
+        body {
+            background: var(--gradient);
+            background-attachment: fixed;
+            color: white;
+            font-family: var(--font-family);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        h1 { 
+            color: var(--gold); 
+            margin-bottom: 10px; 
+            font-weight: 600; 
+            letter-spacing: 1px; 
+            font-size: 1.8rem;
+        }
+        
+        p { 
+            opacity: 0.8; 
+            margin-bottom: 30px; 
+            font-weight: 300;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: white;
+            border-radius: 12px;
+            box-sizing: border-box;
+            outline: none;
+            font-family: var(--font-family);
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--gold); background: rgba(255,255,255,0.1); }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: var(--gold);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-weight: 600;
+            font-family: var(--font-family);
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.4s;
+        }
+
+        button:hover { background: #fff; transform: translateY(-2px); }
+
+        .input-group { margin-top: 20px; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>HALO TAMU</h1>
+    <p>Ini adalah website khusus untuk Tamu</p>
+    
+    <div id="setupArea">
+        <input type="number" id="jumlahTamu" placeholder="Masukkan jumlah tamu...">
+        <button onclick="generateInput()">Lanjut</button>
+    </div>
+
+    <div id="inputContainer" class="input-group"></div>
+</div>
+
+<script>
+    function generateInput() {
+        const jumlah = document.getElementById('jumlahTamu').value;
+        const container = document.getElementById('inputContainer');
+        const setup = document.getElementById('setupArea');
+        
+        if(jumlah > 0 && jumlah <= 20) {
+            setup.style.display = 'none';
+            container.innerHTML = '<h3 style="color: var(--gold)">Daftar Tamu</h3>';
+            for(let i = 1; i <= jumlah; i++) {
+                container.innerHTML += `<input type="text" placeholder="Nama Tamu ${i}">`;
+            }
+            container.innerHTML += `<button onclick="location.reload()" style="background: transparent; border: 1px solid var(--gold); color: var(--gold);">Reset</button>`;
+        } else {
+            alert("Masukkan jumlah tamu yang valid (1-20)");
+        }
+    }
+</script>
+
+</body>
+</html>
